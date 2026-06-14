@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Successful - Smart Priority To-Do</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            text-align: center;
+            padding: 40px;
+            background: #1e1e1e;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .icon {
+            font-size: 48px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        h1 { margin: 0 0 10px 0; font-size: 24px; }
+        p { color: #aaa; margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">✓</div>
+        <h1>Login Successful!</h1>
+        <p>You have successfully authenticated. You can close this window now.</p>
+    </div>
+
+    <script>
+        // ইউআরএল থেকে টোকেন বা হ্যাশ ডাটা এক্সটেনশনে পাঠানোর জন্য পাস করা
+        const hash = window.location.hash;
+        if (hash) {
+            // এটি এক্সটেনশনের ব্যাকগ্রাউন্ড স্ক্রিপ্টকে একটা গ্লোবাল মেসেজ ট্রিগার করবে
+            window.postMessage({ type: "SUPABASE_AUTH", hash: hash }, "*");
+        }
+    </script>
+</body>
+</html>
